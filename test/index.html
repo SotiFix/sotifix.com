@@ -1,57 +1,50 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мініфігурки та Комікси</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Sign In | gHost</title>
+    <link rel="stylesheet" href="assets\css\reset\reset.css">
+    <link rel="stylesheet" href="assets\css\style.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Мініфігурки та Комікси</h1>
-            <nav>
-                <ul>
-                    <li><a href="#figures">Мініфігурки</a></li>
-                    <li><a href="#comics">Комікси</a></li>
-                    <li><a href="#about">Про нас</a></li>
-                    <li><a href="#contact">Контакти</a></li>
-                </ul>
-            </nav>
+    <div class="center-block">
+        <div class="left-block">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
         </div>
-    </header>
+        <form class="right-block" action="#" method="post">
+            <h1 class="form-title" data-i18n="form-title">Sign In</h1>
+            <p class="form-subtitle" data-i18n="form-subtitle">Welcome back! Please enter your details.</p>
 
-    <section id="figures">
-        <h2>Мініфігурки</h2>
-        <div class="gallery">
-            <div class="gallery-item">
-                <img src="path/to/figure-image.jpg" alt="Назва фігурки">
-                <h3>Назва фігурки</h3>
-                <p>Ціна: 500 грн</p>
+            <div class="input-field">
+                <input type="email" id="email" name="email" required placeholder=" " data-i18n-placeholder="placeholder-email">
+                <label for="email" data-i18n="label-email">Email</label>
             </div>
-        </div>
-    </section>
 
-    <section id="comics">
-        <h2>Комікси</h2>
-        <div class="gallery">
-            <!-- Додайте картки коміксів тут -->
-        </div>
-    </section>
+            <div class="input-field">
+                <input type="password" id="password" name="password" required placeholder=" " data-i18n-placeholder="placeholder-password">
+                <label for="password" data-i18n="label-password">Password</label>
+            </div>
 
-    <section id="about">
-        <h2>Про нас</h2>
-        <p>Ми - команда, яка захоплюється мініфігурками та коміксами. Запрошуємо вас до нашого світу.</p>
-    </section>
+            <div class="form-options">
+                <label class="form-checkbox">
+                    <input type="checkbox" name="remember">
+                    <span data-i18n="remember-me">Remember me</span>
+                </label>
+                <a class="form-link" href="#" data-i18n="forgot-password">Forgot password?</a>
+            </div>
 
-    <section id="contact">
-        <h2>Контакти</h2>
-        <p>Зв'яжіться з нами: email@example.com</p>
-    </section>
+            <button class="form-button" type="submit" data-i18n="sign-in">Sign In</button>
 
-    <footer>
-        <p>&copy; 2024 Мініфігурки та Комікси. Всі права захищені.</p>
-    </footer>
-    <script src="/index.js"></script>
+            <p class="form-footer">
+                <span data-i18n="no-account">Don't have an account?</span> <a class="form-link" href="#" data-i18n="sign-up">Sign Up</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="assets\js\translations.js"></script>
+    <script src="assets\js\language.js"></script>
 </body>
 </html>

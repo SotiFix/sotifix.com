@@ -1,0 +1,653 @@
+/* ============================================
+   style.css — Material Design 3 Expressive
+   Colorful animated login page
+   ============================================ */
+
+:root {
+    /* M3 Dark Theme Palette (from example) */
+    --md-sys-color-primary: #D0BCFF; /* Світло-фіолетовий акцент для темної теми */
+    --md-sys-color-on-primary: #381E72;
+    --md-sys-color-primary-container: #4F378B;
+    --md-sys-color-on-primary-container: #EADDFF;
+
+    --md-sys-color-surface: #1C1B1F; /* Основний фон картки */
+    --md-sys-color-on-surface: #E6E1E5;
+    --md-sys-color-on-surface-variant: #CAC4D0;
+
+    --md-sys-color-outline: #938F99;
+    --md-sys-color-secondary-container: #332D41;
+    --md-sys-color-on-secondary-container: #E8DEF8;
+
+    --background-dark: #141218; /* Фон усієї сторінки */
+
+    /* Expressive gradient accents (from example palette) */
+    --gradient-primary: linear-gradient(135deg, #4F378B, #332D41);
+    --gradient-accent: linear-gradient(135deg, #D0BCFF, #E8DEF8);
+    --gradient-bg: linear-gradient(135deg, #141218 0%, #1C1B1F 50%, #332D41 100%);
+
+    /* Motion */
+    --md-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --md-easing-emphasized: cubic-bezier(0.3, 0, 0.8, 0.15);
+    --md-duration-short: 200ms;
+    --md-duration-medium: 400ms;
+    --md-duration-long: 700ms;
+}
+
+* {
+    outline: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--gradient-bg);
+    color: var(--md-sys-color-on-surface);
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animated floating gradient orbs in background */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    z-index: 0;
+    animation: float-orb 12s ease-in-out infinite;
+}
+
+body::before {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #4F378B, transparent 70%);
+    top: -150px;
+    left: -100px;
+}
+
+body::after {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #D0BCFF, transparent 70%);
+    bottom: -100px;
+    right: -80px;
+    animation-delay: -6s;
+}
+
+@keyframes float-orb {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(40px, -30px) scale(1.1);
+    }
+    66% {
+        transform: translate(-30px, 20px) scale(0.95);
+    }
+}
+
+/* ============================================
+   Center block
+   ============================================ */
+.center-block {
+    display: flex;
+    width: 1280px;
+    height: 720px;
+    border-radius: 50px;
+    background-color: var(--md-sys-color-surface);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    animation: card-enter 0.8s var(--md-easing-emphasized) both;
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================================
+   Left block — colorful expressive panel
+   ============================================ */
+.left-block {
+    width: 880px;
+    height: 720px;
+    border-radius: 50px 0 0 50px;
+    background: var(--gradient-primary);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animated gradient overlay */
+.left-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent 40%, rgba(255, 255, 255, 0.05));
+    animation: gradient-shift 8s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+    0%, 100% {
+        transform: translateX(0) scale(1);
+    }
+    50% {
+        transform: translateX(30px) scale(1.05);
+    }
+}
+
+/* Decorative floating shapes */
+.left-block .shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    animation: shape-float 6s ease-in-out infinite;
+}
+
+.left-block .shape-1 {
+    width: 200px;
+    height: 200px;
+    top: 15%;
+    left: 10%;
+}
+
+.left-block .shape-2 {
+    width: 120px;
+    height: 120px;
+    bottom: 20%;
+    right: 15%;
+    animation-delay: -2s;
+}
+
+.left-block .shape-3 {
+    width: 80px;
+    height: 80px;
+    top: 60%;
+    left: 30%;
+    animation-delay: -4s;
+}
+
+@keyframes shape-float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+/* ============================================
+   Right block — form
+   ============================================ */
+.right-block {
+    width: 400px;
+    height: 720px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 28px;
+    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface);
+    position: relative;
+    z-index: 1;
+    overflow-y: auto;
+}
+
+/* ============================================
+   Form title & subtitle
+   ============================================ */
+.form-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: title-slide 0.6s var(--md-easing-standard) 0.2s both;
+}
+
+@keyframes title-slide {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.form-subtitle {
+    font-size: 16px;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 32px;
+    animation: fade-up 0.6s var(--md-easing-standard) 0.3s both;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   MD3 Text Fields (floating label)
+   ============================================ */
+.input-field {
+    position: relative;
+    margin-bottom: 24px;
+    text-align: left;
+    animation: fade-up 0.6s var(--md-easing-standard) 0.4s both;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: 12px;
+    background: transparent;
+    font-size: 16px;
+    color: var(--md-sys-color-on-surface);
+    box-sizing: border-box;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-field label {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    color: var(--md-sys-color-on-surface-variant);
+    transition: 0.2s ease;
+    pointer-events: none;
+}
+
+/* Ефект плаваючого напису */
+.input-field input:focus + label,
+.input-field input:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 12px;
+    font-size: 0.75rem;
+    background: var(--md-sys-color-surface);
+    padding: 0 6px;
+    color: var(--md-sys-color-primary);
+}
+
+.input-field input:focus {
+    outline: none;
+    border: 2px solid var(--md-sys-color-primary);
+}
+
+/* ============================================
+   Form options row
+   ============================================ */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    animation: fade-up 0.6s var(--md-easing-standard) 0.6s both;
+}
+
+/* MD3 Checkbox */
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    position: relative;
+}
+
+.form-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--md-sys-color-primary);
+    cursor: pointer;
+    transition: transform var(--md-duration-short) var(--md-easing-standard);
+}
+
+.form-checkbox input[type="checkbox"]:hover {
+    transform: scale(1.15);
+}
+
+.form-checkbox input[type="checkbox"]:checked {
+    animation: checkbox-pop 0.3s var(--md-easing-emphasized);
+}
+
+@keyframes checkbox-pop {
+    0% {
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* MD3 Text link */
+.form-link {
+    font-size: 14px;
+    color: var(--md-sys-color-primary);
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    transition: color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.form-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--md-sys-color-primary);
+    transition: width var(--md-duration-medium) var(--md-easing-standard);
+}
+
+.form-link:hover {
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.form-link:hover::after {
+    width: 100%;
+}
+
+/* ============================================
+   MD3 Filled Button
+   ============================================ */
+.form-button {
+    width: 100%;
+    padding: 16px;
+    border-radius: 24px;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--md-duration-short) var(--md-easing-standard);
+    box-shadow: 0 4px 12px rgba(208, 188, 255, 0.3);
+    animation: fade-up 0.6s var(--md-easing-standard) 0.7s both;
+}
+
+/* Ripple effect */
+.form-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s var(--md-easing-standard), height 0.5s var(--md-easing-standard);
+}
+
+.form-button:hover {
+    background: var(--md-sys-color-primary);
+    box-shadow: 0 8px 20px rgba(208, 188, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.form-button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 8px rgba(208, 188, 255, 0.3);
+}
+
+.form-button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ============================================
+   Form footer
+   ============================================ */
+.form-footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--md-sys-color-on-surface-variant);
+    animation: fade-up 0.6s var(--md-easing-standard) 0.8s both;
+}
+
+.form-footer .form-link {
+    font-size: 14px;
+}
+
+/* ============================================
+   Responsive adjustments — all devices
+   ============================================ */
+
+/* Large desktop (1280px and below) */
+@media (max-width: 1280px) {
+    .center-block {
+        width: 100%;
+        max-width: 1280px;
+        border-radius: 0;
+    }
+
+    .left-block {
+        border-radius: 0;
+    }
+}
+
+/* Desktop / tablet landscape (1024px and below) */
+@media (max-width: 1024px) {
+    .center-block {
+        width: 100%;
+        height: 100vh;
+        max-height: none;
+        border-radius: 0;
+    }
+
+    .left-block {
+        width: 60%;
+        height: 100vh;
+    }
+
+    .right-block {
+        width: 40%;
+        height: 100vh;
+        padding: 32px 24px;
+    }
+
+    .form-title {
+        font-size: 30px;
+    }
+}
+
+/* Tablet portrait (768px and below) */
+@media (max-width: 768px) {
+    .left-block {
+        display: none;
+    }
+
+    .center-block {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        border-radius: 0;
+    }
+
+    .right-block {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        padding: 40px 32px;
+    }
+
+    .form-title {
+        font-size: 32px;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+
+    .right-block {
+        padding: 32px 20px;
+    }
+
+    .form-title {
+        font-size: 28px;
+    }
+
+    .form-subtitle {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .input-field {
+        margin-bottom: 20px;
+    }
+
+    .input-field input {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .form-button {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .form-footer {
+        font-size: 13px;
+        margin-top: 20px;
+    }
+}
+
+/* Small mobile (360px and below) */
+@media (max-width: 360px) {
+    .right-block {
+        padding: 24px 16px;
+    }
+
+    .form-title {
+        font-size: 24px;
+    }
+
+    .form-subtitle {
+        font-size: 13px;
+    }
+
+    .form-checkbox {
+        font-size: 13px;
+    }
+
+    .form-link {
+        font-size: 13px;
+    }
+}
+
+/* Very small screens (320px and below) */
+@media (max-width: 320px) {
+    .right-block {
+        padding: 20px 12px;
+    }
+
+    .form-title {
+        font-size: 22px;
+    }
+
+    .form-button {
+        height: 48px;
+        padding: 12px;
+    }
+}
+
+/* Landscape orientation for mobile devices */
+@media (max-height: 500px) and (orientation: landscape) {
+    .center-block {
+        height: 100vh;
+        min-height: 100vh;
+    }
+
+    .right-block {
+        height: 100vh;
+        min-height: 100vh;
+        justify-content: flex-start;
+        padding-top: 24px;
+        padding-bottom: 24px;
+        overflow-y: auto;
+    }
+
+    .form-title {
+        font-size: 24px;
+        margin-bottom: 4px;
+    }
+
+    .form-subtitle {
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .input-field {
+        margin-bottom: 14px;
+    }
+
+    .input-field input {
+        padding: 12px;
+    }
+
+    .form-options {
+        margin-bottom: 14px;
+    }
+
+    .form-button {
+        padding: 12px;
+    }
+
+    .form-footer {
+        margin-top: 14px;
+    }
+}
+
+/* High-DPI / Retina displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .center-block {
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    }
+}
+
+/* Smooth animations preserved for all users */
