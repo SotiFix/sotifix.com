@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>News | SotiFix Studio</title>
     <meta name="description" content="News — SotiFix Studio.">
-    <meta name="robots" content="noindex">
     <link rel="stylesheet" href="../assets/css/reset.css">
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/header.css">
@@ -31,6 +30,7 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-WTT55WHJ');</script>
     <!-- End Google Tag Manager -->
+    <link rel="stylesheet" href="../assets/css/news.css">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTT55WHJ" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
@@ -50,7 +50,8 @@
             </ul></nav>
         </div>
     </header>
-<main id="main" class="container page-content" tabindex="-1"><section class="intro"><p class="eyebrow">Under development</p><h1>News</h1><p class="lead">This section is being prepared. Content and functionality will be added in a future development phase.</p><a class="button" href="../index.html">Back to home</a></section></main>
+<main id="main" class="container page-content news-page" tabindex="-1"><section class="intro"><p class="eyebrow">Development journal</p><h1>News</h1><p class="lead">Follow the progress of SotiFix Studio projects and website development.</p></section><form id="news-filters" class="news-filters" role="search" hidden><div><label for="news-search">Search news</label><input id="news-search" type="search" placeholder="Search updates"></div><div><label for="news-category">Category</label><select id="news-category"><option value="">All categories</option><option>Projects</option><option>Website</option></select></div><button type="reset">Clear filters</button></form><p id="news-count" role="status" class="news-date"></p><div class="news-grid"><article class="news-card" data-news-category="Projects"><p class="eyebrow">Projects</p><p class="news-date">Development update</p><h2><a href="./project-catalog/index.html">Project catalog takes shape</a></h2><p>The development branch now includes a searchable catalog and dedicated project pages.</p><a class="news-read" href="./project-catalog/index.html" aria-label="Read: Project catalog takes shape">Read update →</a></article>
+<article class="news-card" data-news-category="Website"><p class="eyebrow">Website</p><p class="news-date">Development update</p><h2><a href="./website-preview/index.html">A new website preview</a></h2><p>A redesigned homepage introduces the studio, its work and its areas of interest.</p><a class="news-read" href="./website-preview/index.html" aria-label="Read: A new website preview">Read update →</a></article></div><p id="news-empty" hidden>No updates match your filters.</p><script src="../assets/js/news.js" defer></script></main>
 <footer class="site-footer"><div class="container footer-inner"><div><strong>SotiFix Studio</strong><p>Independent software development.</p></div><nav aria-label="Footer navigation"><a href="../project/index.html">Projects</a><a href="../support/index.html">Support</a><a href="https://github.com/SotiFix">GitHub</a></nav><p class="copyright">© 2026 SotiFix Studio</p></div></footer>
 </body>
 </html>
