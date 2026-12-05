@@ -1,6 +1,6 @@
 # Website foundation
 
-Phase 1 uses static HTML, shared CSS and progressive enhancement with vanilla JavaScript. No framework or backend has been selected. Root-relative URLs assume hosting at the domain root. Directory index routing must be supported by the host.
+Phase 1 uses static HTML, shared CSS and progressive enhancement with vanilla JavaScript. No framework or backend has been selected. Document-relative URLs with explicit index.html navigation support local file previews, subdirectory hosting and root hosting. Production should serve the repository root or its chosen deployment prefix.
 
 - `assets/css/reset.css`: existing reset.
 - `assets/css/base.css`: design tokens, layout, typography and footer.
