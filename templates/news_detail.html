@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}{{ entry.title }}{% endblock %}{% block robots %}{% endblock %}{% block content %}<p><a href="{% url 'news' %}">← All news</a></p><article class="portal-panel"><p class="eyebrow">Studio news</p><h1>{{ entry.title }}</h1><p class="lead">{{ entry.summary }}</p><p class="entry">{{ entry.body }}</p></article>{% endblock %}

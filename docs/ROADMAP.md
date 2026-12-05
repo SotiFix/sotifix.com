@@ -1,20 +1,12 @@
-# SotiFix Studio — Development roadmap
+# Development roadmap
 
-## Phase 0 — Repository setup
-- Preserve `main` as production baseline.
-- Use `develop` for integration and `feature/*` for isolated changes.
-- Review and test changes before merging to `main`; obtain owner approval for production merges.
+- Phase 0: repository and backups in place.
+- Phases 1–4: responsive foundation, homepage, project catalog, development journal implemented; full browser acceptance pending.
+- Phase 5: downloads catalog linked to GitHub releases; no published release assets confirmed.
+- Phase 6: Django session accounts, login/logout, optional registration; email verification/recovery pending.
+- Phase 7: moderated community posts MVP; threads and replies deferred.
+- Phase 8: FAQ and private tickets with staff status/reply MVP.
+- Phase 9: Django admin for accounts, news, posts and tickets; other catalogs remain in Git.
+- Phase 10: deployment configuration, SEO baseline, tests and CI definition; production acceptance pending.
 
-## Proposed phases
-1. Responsive layout, design tokens, header and footer.
-2. Home page.
-3. Projects and games catalog.
-4. News and development updates.
-5. Downloads.
-6. Accounts (architecture to be agreed).
-7. Community.
-8. Support and FAQ.
-9. Administration.
-10. SEO, accessibility, security, tests and CI/CD.
-
-Preserve existing branding and Google verification. Backend and deployment decisions remain open. Do not publish placeholder functionality as working features.
+See DEPLOYMENT.md. Do not merge to main until owner approval.
